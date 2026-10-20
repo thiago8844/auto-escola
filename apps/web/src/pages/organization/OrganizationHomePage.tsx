@@ -1,9 +1,9 @@
-import { Alert, Badge, Card, Col, Row } from 'react-bootstrap'
+import { Badge, Card, Col, Row } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import { OnboardingGuide } from '../../components/OnboardingGuide'
 import { QueryState } from '../../components/QueryState'
 import { ORGANIZATION_TYPE_LABELS } from '../../config/organization'
-import { organizationPaths, paths } from '../../config/paths'
+import { organizationPaths } from '../../config/paths'
 import { useActiveOrganization } from '../../hooks/useActiveOrganization'
 import { useDashboard } from '../../hooks/useReports'
 import { useAuthStore } from '../../stores/authStore'
@@ -47,12 +47,13 @@ export default function OrganizationHomePage() {
         {ORGANIZATION_TYPE_LABELS[organization.type]} · Olá, {user?.name}
       </p>
 
+      {/* Desativado até o disparo de e-mail funcionar 100%. Reative removendo estas linhas de comentário.
       {user && !user.email_verified && (
         <Alert variant="warning">
           <i className="bi bi-exclamation-triangle-fill me-2" aria-hidden="true" />
           Seu e-mail ainda não foi confirmado. <Link to={paths.verifyEmailNotice}>Confirmar agora</Link>
         </Alert>
-      )}
+      )} */}
 
       {staff && <OnboardingGuide organizationId={organization.id} />}
 

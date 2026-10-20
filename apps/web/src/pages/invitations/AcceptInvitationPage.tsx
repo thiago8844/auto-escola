@@ -53,12 +53,13 @@ export default function AcceptInvitationPage() {
       {accept.isError && (
         <Alert variant="danger" role="alert">
           {accept.error.message}
+          {/* Desativado até o disparo de e-mail funcionar 100%. Reative removendo estas linhas de comentário.
           {accept.error.code === 'email_not_verified' && (
             <>
               {' '}
               <Link to={paths.verifyEmailNotice}>Confirmar e-mail</Link>
             </>
-          )}
+          )} */}
         </Alert>
       )}
 
