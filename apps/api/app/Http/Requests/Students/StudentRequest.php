@@ -45,20 +45,14 @@ class StudentRequest extends FormRequest
             'birth_date' => ['nullable', 'date', 'before:today'],
             'identity_number' => ['nullable', 'string', 'max:20'],
             'identity_issuer' => ['nullable', 'string', 'max:20'],
-            // Autoescola do aluno: parceira do espaço. Em autoescola, vazio significa o próprio espaço;
-            // no espaço particular de instrutor é obrigatória.
+            // Autoescola do aluno (opcional): parceira do espaço; vazio significa sem autoescola
+            // (ou o próprio espaço, em autoescola).
             'partner_id' => [
-                $organization->type === \App\Enums\OrganizationType::Independent ? ($isCreate ? 'required' : 'filled') : 'nullable',
+                'nullable',
                 'integer',
                 Rule::exists('partners', 'id')->where('organization_id', $organization->getKey())->whereNull('deleted_at'),
             ],
         ];
-    }
-
-    /** @return array<string, string> */
-    public function messages(): array
-    {
-        return ['partner_id.required' => 'Escolha a autoescola do aluno.', 'partner_id.filled' => 'Escolha a autoescola do aluno.'];
     }
 
     /**
