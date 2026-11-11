@@ -31,7 +31,7 @@ function toPayload(input: StudentInput) {
     birth_date: orNull(input.birth_date),
     identity_number: orNull(input.identity_number),
     identity_issuer: orNull(input.identity_issuer),
-    partner_id: input.partner_id === 'space' ? null : Number(input.partner_id),
+    partner_id: input.partner_id === 'space' || input.partner_id === '' ? null : Number(input.partner_id),
   }
 }
 

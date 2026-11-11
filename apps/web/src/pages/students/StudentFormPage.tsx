@@ -29,7 +29,7 @@ function toFormValues(student: Student): StudentInput {
     birth_date: student.birth_date ?? '',
     identity_number: student.identity_number ?? '',
     identity_issuer: student.identity_issuer ?? '',
-    partner_id: student.partner_id ? String(student.partner_id) : 'space',
+    partner_id: student.partner_id ? String(student.partner_id) : '',
   }
 }
 
@@ -54,7 +54,7 @@ function StudentForm({ student }: { student?: Student }) {
   const create = useCreateStudent(organization.id)
   const update = useUpdateStudent(organization.id, String(student?.id ?? ''), student?.updated_at)
   const save = student ? update : create
-  // Em autoescola o padrão é o próprio espaço; no espaço particular é preciso escolher a parceira
+  // Autoescola do aluno é opcional; em autoescola, vazio = o próprio espaço
   const isIndependent = organization.type === 'independent'
   const partners = usePartners(organization.id, { page: 1, all: true })
 
@@ -68,7 +68,7 @@ function StudentForm({ student }: { student?: Student }) {
     formState: { errors, isDirty },
   } = useForm<StudentInput>({
     resolver: zodResolver(studentSchema),
-    defaultValues: student ? toFormValues(student) : { ...emptyValues, partner_id: isIndependent ? '' : 'space' },
+    defaultValues: student ? toFormValues(student) : { ...emptyValues, partner_id: '' },
   })
 
   useSessionFormRecovery(`student:${organization.id}:${student?.id ?? 'new'}`, getValues, reset)
@@ -102,8 +102,8 @@ function StudentForm({ student }: { student?: Student }) {
               <FormField label="Órgão expedidor (opcional)" placeholder="SSP/MG" error={errors.identity_issuer?.message} {...register('identity_issuer')} />
             </Col>
           </Row>
-          <SelectField label="Autoescola do aluno" error={errors.partner_id?.message} {...register('partner_id')}>
-            {isIndependent ? <option value="">{partners.isPending ? 'Carregando…' : 'Escolha a autoescola'}</option> : <option value="space">{organization.name} (este espaço)</option>}
+          <SelectField label="Autoescola do aluno (opcional)" error={errors.partner_id?.message} {...register('partner_id')}>
+            {isIndependent ? <option value="">{partners.isPending ? 'Carregando…' : 'Sem autoescola'}</option> : <option value="">{organization.name} (este espaço)</option>}
             {partners.data?.data.map((partner) => (
               <option key={partner.id} value={partner.id}>
                 {partner.name}
@@ -112,7 +112,7 @@ function StudentForm({ student }: { student?: Student }) {
           </SelectField>
           {isIndependent && partners.data && partners.data.data.length === 0 && (
             <p className="small text-secondary">
-              Nenhuma autoescola parceira cadastrada. <Link to={links.partnerNew}>Cadastre a parceira</Link> e volte aqui.
+              Nenhuma autoescola parceira cadastrada. Se quiser vincular uma, <Link to={links.partnerNew}>cadastre a parceira</Link> e volte aqui.
             </p>
           )}
           <SubmitButton loading={save.isPending}>{student ? 'Salvar alterações' : 'Cadastrar aluno'}</SubmitButton>
