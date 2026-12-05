@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://auto-escola-production-5fdf.up.railway.app/api/:path*" },
-    { "source": "/sanctum/:path*", "destination": "https://auto-escola-production-5fdf.up.railway.app/sanctum/:path*" },
-    { "source": "/up", "destination": "https://auto-escola-production-5fdf.up.railway.app/up" },
+    { "source": "/api/:path*", "destination": "https://79.176.23.180:8443/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://79.176.23.180:8443/sanctum/:path*" },
+    { "source": "/up", "destination": "https://79.176.23.180:8443/up" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
